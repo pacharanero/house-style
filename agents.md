@@ -53,6 +53,8 @@ For a new or fast-moving repository with one or two active contributors, direct 
 
 When opening a PR, keep the visible description to a two-or-three-line summary and fold the agent-written detail into a `<details><summary>` block named after the model, as set out in [commits.md](commits.md#pull-request-descriptions). A long, unfolded PR description is a defect, not thoroughness.
 
+After merging a PR, verify and clean up its local and remote head branches as part of the handoff when deletion is authorised. GitHub's automatic remote deletion does not clean up local branches; squash and rebase merges require the extra checks in [commits.md](commits.md#delete-merged-branches). Respect stricter repository approval rules, never remove an occupied worktree, and report any cleanup left for the user.
+
 ## Agent artefacts
 
 Scratch output from agent tooling is session state, not project content. Gitignore it in every repo, not only new ones.
