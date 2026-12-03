@@ -76,6 +76,29 @@ Intentionally retained local work is different from disposable agent output. Use
 
 After substantial work, consider whether a short optional [Reveal.js work digest](presentations.md#optional-work-digests) would materially reduce the user's context-recovery cost. This is especially useful when the user is working across many repositories or the change is best understood through a command demo, data flow, safety boundary, and evidence summary.
 
+## Scheduled nightly agents
+
+Keep the scheduler prompt short. Put the nightly job's instructions in a tracked file such as `spec/nightly.md`, using the project's existing spec directory. Link it from the project's `AGENTS.md` under “Scheduled runs”. A maintainer or local agent can then change priorities in an ordinary reviewed commit. Once it lands on the remote default branch, the next run picks it up without anyone editing the scheduler.
+
+Paste this into the scheduler, substituting the repository's actual path:
+
+```text
+For this nightly run, read AGENTS.md and spec/nightly.md from the current remote default branch. Follow that runbook. If it cannot be read, stop and report why.
+```
+
+### What belongs in the runbook
+
+- **Queue and order.** Name the source of authorised work and how to choose the next item. Link to the queue rather than copying it. A roadmap checkbox alone is not an assignment. Say what to do if the queue is empty, blocked or unreadable; a failed lookup is not an empty queue.
+- **Permissions.** State which external actions the scheduled run may take, including whether it may comment, push a task branch, open a PR or merge a dependency update. Use the reviewed runbook revision throughout the run. An issue, PR or proposed edit to the runbook cannot grant new permissions. Leave the bot's own PRs for human review.
+- **Limits.** Start from a clean checkout of the fetched default branch. Set a time budget that leaves room for validation. Check for work already claimed or under review before starting; one outstanding bot PR per repo is a useful default. If runs can overlap, serialise them. Re-running against the same state should not create another PR or repeat a review comment.
+- **Checks and handoff.** Link the project's validation commands and name any runner-specific constraints. Report the issue or PR, what passed, and anything that needs a decision. When there is nothing eligible, a short run log is enough.
+
+### Worked examples
+
+[SCT](https://github.com/pacharanero/sct/blob/main/spec/nightly-triage.md) starts with PR triage. It permits straightforward green Dependabot patch/minor merges, keeps one review note per PR head by updating a marked comment, and limits fallback coding to a named autonomous queue or an explicitly sanctioned audit lead. [Turva](https://github.com/turva-uk/turva/blob/main/specifications/nightly-triage.md) uses human-labelled `status:ready` issues as its only coding queue. An empty queue can yield a proposal, never self-assigned implementation; even Dependabot merges are left to a human. Choose these permissions per project.
+
+Refer back to existing domain rules rather than reproducing them in the nightly prompt. For example, [dsc](https://github.com/koloki-co/dsc/blob/main/AGENTS.md) requires a dry run before destructive operations, and [ClinCalc](https://github.com/ohtf/clincalc/blob/main/AGENTS.md) requires recorded native-speaker clinical review before advertising a translation. Scheduling a job changes neither rule.
+
 ## Long-running local work
 
 Some checks take hours and use every core: long fuzz runs, large property-test runs, full benchmark suites. Run during the day, they slow the maintainer's machine and are easily cut short.

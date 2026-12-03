@@ -23,7 +23,7 @@ Canonical reusable skills live under [skills/](skills/). Slash-command wrappers 
 
 ## Standards
 
-- [agents.md](agents.md) - agent instruction files, read-first order, invariants, validation commands.
+- [agents.md](agents.md) - agent instruction files, read-first order, invariants, validation commands, and [version-controlled nightly runbooks](agents.md#scheduled-nightly-agents).
 - [ci.md](ci.md) - CI workflows, what to enforce, GitHub Actions SHA-pinning.
 - [clinical-safety.md](clinical-safety.md) - root `SAFETY.md`, safety case, hazard logs, DCB0129-style docs.
 - [commits.md](commits.md) - conventional commits, git-cliff changelog, release commit shape.
