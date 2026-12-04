@@ -44,6 +44,8 @@ Use badges only when they carry real information. CI, licence, release version, 
 
 ## Bootstrap runbook
 
+On Marcus's workstation, after creating a project folder or repository under `~/code`, run `wd add` from inside the new directory. This registers the folder name with Warp Drive for the VS Code shortcut. From a non-interactive shell, use `zsh -ic 'wd add'` with the new directory as the working directory so the Oh My Zsh plugin is loaded. If the name already exists, check `wd path <name>`; leave an existing shortcut in place rather than overwriting it.
+
 1. Create an empty repository, then copy only the relevant standards and examples from house style.
 2. Replace the README.
 3. Choose and add the licence.
