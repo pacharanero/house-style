@@ -86,6 +86,10 @@ Paste this into the scheduler, substituting the repository's actual path:
 For this nightly run, read AGENTS.md and spec/nightly.md from the current remote default branch. Follow that runbook. If it cannot be read, stop and report why.
 ```
 
+### Claude Code routine setup
+
+Create the routine with `/schedule` in a signed-in Claude Code session. When creating or editing it, request **email notifications only**. Check the saved notification settings: completion emails on, push notifications off. This is a scheduler setting; putting “email only” in the nightly prompt does not configure delivery.
+
 ### What belongs in the runbook
 
 - **Queue and order.** Name the source of authorised work and how to choose the next item. Link to the queue rather than copying it. A roadmap checkbox alone is not an assignment. Say what to do if the queue is empty, blocked or unreadable; a failed lookup is not an empty queue.
