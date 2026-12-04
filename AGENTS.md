@@ -28,6 +28,7 @@ Canonical reusable skills live under [skills/](skills/). Slash-command wrappers 
 - [clinical-safety.md](clinical-safety.md) - root `SAFETY.md`, safety case, hazard logs, DCB0129-style docs.
 - [commits.md](commits.md) - conventional commits, git-cliff changelog, release commit shape.
 - [dependencies.md](dependencies.md) - dependency admission, versioning, lockfiles, and lifecycle management.
+- [design.md](design.md) - start here for interfaces, logos, posters and slides; consult the designer companion for examples.
 - [distribution.md](distribution.md) - releases, cargo-dist, Homebrew tap, crates.io, versioning.
 - [docs.md](docs.md) - documentation sites with Zensical, GitHub Pages deploy.
 - [library-extraction.md](library-extraction.md) - reusable engine crates: leaf discipline, the path/git/crates.io dependency progression, extracting to a repo with history.

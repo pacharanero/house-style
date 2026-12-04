@@ -8,6 +8,7 @@ Start with **[AGENTS.md](AGENTS.md)** (the index and cross-cutting essentials). 
 - [clinical-safety.md](clinical-safety.md) - clinical safety file sets, hazard logs, DCB0129-style docs
 - [commits.md](commits.md) - conventional commits and changelog generation
 - [dependencies.md](dependencies.md) - dependency admission, versioning, lockfiles, and lifecycle management
+- [design.md](design.md) - choosing a design system and finding worked examples for screens, logos, posters and decks
 - [distribution.md](distribution.md) - releases, cargo-dist, Homebrew, crates.io
 - [docs.md](docs.md) - Zensical documentation sites
 - [agents.md](agents.md) - agent instruction files and read-first guidance
