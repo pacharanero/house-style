@@ -120,7 +120,7 @@ Use this order unless the repo has a strong reason to differ:
 1. `README.md` - project purpose and setup.
 2. `AGENTS.md` or `agent-instructions.md` - agent-specific guardrails.
 3. `CONTEXT.md` - domain language, if present.
-4. `spec/README.md` or `ROADMAP.md` - design intent and current work.
+4. `spec/README.md` or `roadmap.md` - design intent and current work.
 5. The adopted house-style `AGENTS.md` - cross-repo standards.
 
 The local repo wins over generic house style when it has a conscious, documented exception. If the repo only diverges because it has not caught up, treat that as a migration gap.
@@ -149,7 +149,7 @@ This file is the entry point for AI coding agents. Read it before changing anyth
 ## Read First
 
 - [README.md](README.md) - setup and project overview.
-- [ROADMAP.md](ROADMAP.md) - planned work. Status checkboxes and stable `R<number>` identifiers per [house-style's roadmap conventions](https://github.com/pacharanero/house-style/blob/main/specs.md#status-markers-in-roadmaps).
+- [roadmap.md](roadmap.md) - planned work. Status checkboxes and stable `R<number>` identifiers per [house-style's roadmap conventions](https://github.com/pacharanero/house-style/blob/main/specs.md#status-markers-in-roadmaps).
 - [spec/README.md](spec/README.md) - design/spec index, if present.
 - [CONTEXT.md](CONTEXT.md) - domain language, if present.
 - [pacharanero/house-style](https://github.com/pacharanero/house-style) - cross-repo standards, when adopted.

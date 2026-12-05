@@ -45,7 +45,7 @@ Use only the sections the project needs. A small library does not need an archit
 - **Usage.** A few real examples that go beyond the quick start. Show the common cases, not every flag.
 - **Architecture.** A short section or a separate `ARCHITECTURE.md` for projects with non-obvious structure. A source-code map, a diagram, and the key design decisions. See [specs.md](specs.md) for where deeper design lives.
 - **Documentation.** One link to the docs site or `docs/` directory. Do not reproduce the docs in the README.
-- **Roadmap or changelog.** Link to `ROADMAP.md` or `CHANGELOG.md` rather than maintaining a duplicate list in the README. Spotlight one or two near-term items only if they help a reader decide whether to adopt now.
+- **Roadmap or changelog.** Link to `roadmap.md` or `CHANGELOG.md` rather than maintaining a duplicate list in the README. Spotlight one or two near-term items only if they help a reader decide whether to adopt now.
 - **Contributing.** One sentence plus a link to `CONTRIBUTING.md`. Do not reproduce the full contribution guide.
 - **Community.** Link only to channels that actually exist and are monitored. A dead Discord link is worse than no community section.
 - **Licence.** State the SPDX identifier, the copyright holder, and link to the full `LICENSE` file. See [licensing.md](licensing.md). A one-line statement is enough; the file is authoritative.

@@ -23,7 +23,7 @@ Use only the files the project needs. Small repos do not need ceremony.
 - `queries.md` holds open questions that need human decisions.
 - `ubiquitous-language.md` records canonical terms, aliases, and terms to avoid.
 
-Engineering task lists can live in a root `ROADMAP.md`; domain backlog can live under `spec/`. Be explicit about which file owns which queue.
+Engineering task lists can live in a root `roadmap.md`; domain backlog can live under `spec/`. Be explicit about which file owns which queue.
 
 ## Status markers in roadmaps
 

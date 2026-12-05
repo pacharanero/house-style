@@ -17,7 +17,7 @@ Expand `~` and relative paths. Verify the target is a Git repo or a plausible pr
 
 1. Read the adopted house-style `AGENTS.md`, locating it from the installed skill or its checked-out `pacharanero/house-style` repository.
 2. Read only the house-style standards relevant to the target repo.
-3. Read the target repo's existing guidance first: `AGENTS.md`, `CLAUDE.md`, `agent-instructions.md`, `README.md`, `CONTEXT.md`, `spec/README.md`, `ROADMAP.md`, or equivalents where present.
+3. Read the target repo's existing guidance first: `AGENTS.md`, `CLAUDE.md`, `agent-instructions.md`, `README.md`, `CONTEXT.md`, `spec/README.md`, `roadmap.md` (or a legacy `ROADMAP.md`), or equivalents where present.
 
 Completion criterion: know what kind of repo this is and which standards apply.
 
@@ -64,7 +64,7 @@ Inspect concrete files before writing findings. Useful checks include:
   - for Zensical sites specifically, check for half-migrated MkDocs/Material leftovers: active `theme.name: material`, `material.extensions.emoji.*`, active `mkdocs`/`mkdocs-material`/unsupported `mkdocs-*` requirements, `mkdocs serve`/`mkdocs build`/`mkdocs gh-deploy` commands, and unsupported plugins under `plugins:` (see `docs.md`)
 - licensing: `LICENSE`, `LICENCE`, `REUSE.toml`, SPDX headers where relevant
 - security: `SECURITY.md`, secrets patterns, `.gitignore`
-- specs/domain docs: `spec/`, `CONTEXT.md`, `ROADMAP.md`
+- specs/domain docs: `spec/`, `CONTEXT.md`, `roadmap.md`
 - release model: `s/version++`, `cliff.toml`, cargo-dist workflows
 - content policy tests: scripts or tests that enforce repeated-item contracts
 - frontend quality: responsive layouts, realistic loading/empty/error states, keyboard focus, target sizes, reduced motion, relevant assets, and evidence of rendered mobile/tablet/desktop verification
@@ -76,12 +76,12 @@ Completion criterion: each proposed improvement cites target repo evidence with 
 
 ### 4. Find the active roadmap
 
-Look for the roadmap named by the target repository's agent instructions, README, spec index, or contribution guidance. Common locations are `spec/roadmap.md`, `ROADMAP.md`, `roadmap.md`, and `docs/roadmap.md`.
+Look for the roadmap named by the target repository's agent instructions, README, spec index, or contribution guidance. Common locations are `spec/roadmap.md`, `roadmap.md`, `docs/roadmap.md`, and a legacy `ROADMAP.md`.
 
 - If guidance identifies one roadmap, use it.
 - If there is exactly one plausible roadmap, use it.
 - If several roadmaps exist, determine which owns repository improvement work from their scope and references. Ask the user if ownership remains ambiguous.
-- If no roadmap exists, ask the user where findings should go. Offer `spec/roadmap.md` when the repository already uses `spec/`, otherwise `ROADMAP.md`.
+- If no roadmap exists, ask the user where findings should go. Offer `spec/roadmap.md` when the repository already uses `spec/`, otherwise a root `roadmap.md`. Filenames are lower-case kebab-case; never create `ROADMAP.md`.
 
 Do not create `HOUSE-STYLE-AUDIT.md` or another standalone audit report.
 
