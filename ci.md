@@ -160,7 +160,7 @@ Before adding or bumping an action, fetch its repo to confirm the current latest
 
 `.github/dependabot.yml`: configure version updates for every ecosystem present, including `cargo`, `github-actions`, `npm`, and `pip` where applicable. Dependabot keeps the pinned SHAs and package versions current; CI then proves the bump is safe. See [dependencies.md](dependencies.md) for dependency admission and version/lockfile policy.
 
-Use a cooldown for version updates so a dependency release has time to be noticed, yanked, or superseded before it lands in our repos. The default must be at least 1 day; prefer longer for low-urgency SemVer updates (`semver-patch-days: 3`, `semver-minor-days: 7`, `semver-major-days: 14` is a good baseline). Dependabot cooldown does **not** apply to security updates, so high-severity or otherwise urgent security fixes still arrive immediately.
+Use a cooldown for version updates so a dependency release has time to be noticed, yanked, or superseded before it lands in our repos. Every cooldown must be at least 7 days, because Zizmor's `dependabot-cooldown` audit (see [GitHub Actions security](#github-actions-security)) flags anything shorter: `default-days: 7`, `semver-patch-days: 7`, `semver-minor-days: 7` and `semver-major-days: 14` is the baseline. Dependabot cooldown does **not** apply to security updates, so high-severity or otherwise urgent security fixes still arrive immediately.
 
 Batch routine noise. For each ecosystem, group minor and patch **version** updates into a weekly PR instead of opening one PR per dependency. Keep major updates separate unless the repo has a clear reason to batch them. If a monorepo has the same ecosystem in multiple directories, use `directories` plus `groups.<name>.group-by: dependency-name` where that gives one coherent bump instead of repeated directory-by-directory PRs.
 
@@ -176,8 +176,8 @@ updates:
       interval: "weekly"
       day: "monday"
     cooldown:
-      default-days: 1
-      semver-patch-days: 3
+      default-days: 7
+      semver-patch-days: 7
       semver-minor-days: 7
       semver-major-days: 14
     groups:
@@ -195,7 +195,7 @@ updates:
       interval: "weekly"
       day: "monday"
     cooldown:
-      default-days: 1
+      default-days: 7
     groups:
       github-actions-minor-and-patch:
         applies-to: version-updates
