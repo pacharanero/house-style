@@ -1,20 +1,22 @@
 # Presentations
 
-Reference: <https://github.com/pacharanero/reveal-js-cdn-template>. The Reveal.js agent skill at <https://github.com/ryanbbrown/revealjs-skill> is useful for agent-assisted deck creation. URL-per-slide presentation tools are experimental and not yet the default.
+Start Marcus's decks in [pacharanero/presentations](https://github.com/pacharanero/presentations/tree/live/_template). The Reveal.js agent skill at <https://github.com/ryanbbrown/revealjs-skill> is useful when a deck uses Reveal.js. URL-per-slide presentation tools are experimental and not yet the default.
 
-Presentations are usually web-native slide decks. The default is **Reveal.js from a CDN**, edited as a small static folder and served locally for testing.
+Presentations are usually web-native slide decks. Use **Marp** for a Markdown-first deck with a linear story or reliable PDF output. Choose **Reveal.js from a pinned CDN** when vertical drill-down, fragments, or interactive demos are important.
 
 ## Default stack
 
-Use Reveal.js unless there is a strong reason not to.
+Marcus's `s/new-deck YYYY-slug` defaults to Marp; `s/new-deck --reveal YYYY-slug` selects Reveal.js. Organisation-owned decks follow the organisation's own publishing and style rules.
+
+For Marp, keep the Markdown source, its theme and the rendered `index.html` together. Rebuild with the deck's pinned Marp CLI before committing an edit. Publishing serves the committed HTML as-is.
+
+For Reveal.js:
 
 - Keep the deck as static HTML/CSS/assets.
 - Load Reveal.js and plugins from a CDN.
 - Do not add Reveal.js as a git submodule.
 - Do not vendor a full local copy of Reveal.js into the presentation repo.
-- Pin the CDN version when reproducibility matters. The current verified stable release is `6.0.1`, for example `https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css`.
-
-The starter is <https://github.com/pacharanero/reveal-js-cdn-template>. Copy it for new decks rather than starting from scratch.
+- Pin the CDN version so a release cannot change an existing deck. Verify the current stable release before starting a new deck or updating a pin.
 
 ## Folder naming
 
@@ -253,13 +255,9 @@ A good work digest can combine a static Reveal.js deck, an embedded generated as
 
 ## Publishing
 
-For a standalone talk repo:
+Publish Marcus's cleared public decks from [`pacharanero/presentations`](https://github.com/pacharanero/presentations), one self-contained folder per deck at `https://slides.marcusbaw.com/YYYY-slug/`. Start from that repository's `_template/` rather than creating a repository per talk. Keep the old template URL working for existing links. Additional OHTF decks can be imported with approval; RCPCH-owned decks stay with RCPCH. Keep all private drafts out of the public repository.
 
-- Keep the repository name the same as the folder slug.
-- Public repos are normal for public talks.
-- Include a short `README.md` with title, one-sentence description, event/date if known, and slides URL.
-- License presentation content as CC-BY-SA-4.0 unless there is a specific reason not to.
-- Include a final slide with the slides URL, source repo, and relevant further-reading links.
+Put the title, talk page and provenance in a short deck `README.md`. The talk page, short URL and published PDF belong to marcusbaw.com. Where practical, link to that talk page or short URL, the source and any useful further reading from the final slide. Preserve upstream licences and credits when migrating a deck.
 
 For a deck inside a docs site, link it from the docs nav or a presentation page. A static Reveal deck can live under `docs/presentation/` when it is part of a project documentation site.
 
