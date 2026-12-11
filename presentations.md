@@ -36,7 +36,7 @@ Use the year the talk is given or created. If no year is specified, use the curr
 
 ## Deck structure
 
-Prefer one `index.html` plus local assets:
+For a Reveal.js deck, prefer one `index.html` plus local assets:
 
 ```text
 2026-talk-title/
@@ -108,7 +108,7 @@ Other simple static servers are acceptable when already present, but do not intr
 
 For agent work, the Ryan Brown Reveal.js skill is a useful accelerator: <https://github.com/ryanbbrown/revealjs-skill>. Use it for planning, scaffold generation, visual checks, overflow checks, screenshot review, and PDF/export support where helpful.
 
-The skill is a tool, not the house style. Generated decks still need to conform to this standard:
+When using the skill to generate a Reveal.js deck, check the result:
 
 - Reveal.js loaded from CDN unless there is a clear exception.
 - No vendored Reveal.js tree or submodule.
