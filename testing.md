@@ -28,6 +28,8 @@ One hand-selected mutation is enough to check a particular assertion. For a Rust
 
 ## Conformance suites
 
+The NHS Number libraries share [JSON test vectors](https://github.com/ohtf/nhs-number-py/blob/97d650089c3ba8de09c0f89a9869dc2799e748e0/tests/vectors/nhs_number_cases.json) for rules such as checksum validity and rejection of non-ASCII digits. The JavaScript and Java suites vendor the fixture and exercise their own implementations against the same inputs and expected results. Correct an expectation upstream, then refresh the pinned copies; a port should not change an expected result to make its own suite pass.
+
 When behaviour must be identical across multiple implementations, put the contract in a conformance suite rather than duplicating tests per language. The suite is data: case manifest, fixtures, and expected outputs. Each implementation loads the same cases and compares its own output against the same expected data.
 
 Use [specs.md](specs.md) for the repo shape and documentation rules. In tests, compare semantically where ordering does not matter; do not make JSON object key order or formatting part of the contract unless that is genuinely the feature under test.
