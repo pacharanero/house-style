@@ -57,6 +57,8 @@ After merging a PR, verify and clean up its local and remote head branches as pa
 
 ## Agent artefacts
 
+Give temporary worktrees and scratch copies a recognisable task or PR name. At handoff, account for each one you created. Remove finished scratch directories you know are disposable; for a linked checkout, use `git worktree list`, check for unpublished commits and modified, untracked or ignored work, then use `git worktree remove <path>` from the primary checkout once the work is preserved and the checkout is idle. Keep branch deletion subject to the [merged-branch checks](commits.md#delete-merged-branches). If ownership, contents or continued use are unclear, leave it in place and ask about the exact path, explaining why it exists. Do the same when a task stops early.
+
 Scratch output from agent tooling is session state, not project content. Gitignore it in every repo, not only new ones.
 
 - Covers browser-automation and MCP server output (`.playwright-mcp/`, `.playwright/`, `playwright-report/`, `blob-report/`, and `test-results/`), agent config directories (`.claude/`), and any transcript, screenshot, trace, video, or snapshot a tool drops into the working tree. Do not ignore browser-test source or configuration such as `playwright.config.*`.
