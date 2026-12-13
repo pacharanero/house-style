@@ -61,7 +61,7 @@ Give temporary worktrees and scratch copies a recognisable task or PR name. At h
 
 Scratch output from agent tooling is session state, not project content. Gitignore it in every repo, not only new ones.
 
-- Covers browser-automation and MCP server output (`.playwright-mcp/`, `.playwright/`, `playwright-report/`, `blob-report/`, and `test-results/`), agent config directories (`.claude/`), and any transcript, screenshot, trace, video, or snapshot a tool drops into the working tree. Do not ignore browser-test source or configuration such as `playwright.config.*`.
+- Covers browser-automation and MCP server output (`.playwright-mcp/`, `.playwright/`, `playwright-report/`, `blob-report/`, and `test-results/`), agent config directories (`.claude/`), and any transcript, screenshot, trace, video, or snapshot a tool drops into the working tree. Do not ignore browser-test source or configuration such as `playwright.config.*`, or a `.claude/settings.json` that a repository shares on purpose, such as the [attribution setting](commits.md#no-tool-attribution) for cloud agents. If a global ignore covers `.claude/`, add the file once with `git add -f`; ignore rules do not apply to a tracked file.
 - Committing them leaks local paths and conversation context, and they trip repo-wide file checks - REUSE/licence linting in particular, which scans the working tree rather than the git index, so an untracked artefact directory is enough to fail `reuse lint` locally.
 - Keep them in one commented block in `.gitignore`, so the next tool's directory has an obvious home. Every repository includes this minimum entry; add other named tool-output directories when a tool creates them:
 
@@ -93,6 +93,8 @@ For this nightly run, read AGENTS.md and spec/nightly.md from the current remote
 ### Claude Code routine setup
 
 Create the routine with `/schedule` in a signed-in Claude Code session. When creating or editing it, request **email notifications only**. Check the saved notification settings: completion emails on, push notifications off. This is a scheduler setting; putting “email only” in the nightly prompt does not configure delivery.
+
+The routine runs in a cloud session on a fresh clone, so it never reads your `~/.claude/settings.json`. Commit the repository's `.claude/settings.json` with attribution turned off, and state the rule in the runbook, as [commits.md](commits.md#no-tool-attribution) describes.
 
 ### What belongs in the runbook
 
@@ -181,6 +183,7 @@ This file is the entry point for AI coding agents. Read it before changing anyth
 - Use direct `main` / `live` commits for fast-moving work with one or two contributors when permitted.
 - Use a descriptive branch and PR for mature collaborative or protected repositories.
 - PR descriptions: a two-or-three-line visible summary, then detail folded in `<details><summary>` (see [house-style](https://github.com/pacharanero/house-style/blob/main/commits.md#pull-request-descriptions)).
+- No tool attribution in commits or PRs: no `Co-Authored-By` or session trailers, and no "Generated with" lines (see [house-style](https://github.com/pacharanero/house-style/blob/main/commits.md#no-tool-attribution)).
 - Ask if the appropriate path is unclear.
 
 ## Assurance

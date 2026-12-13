@@ -21,6 +21,26 @@ Use a scope when it helps: `feat(cli):`, `fix(docs):`, `ci(release):`. Do not in
 
 Each commit should be one coherent change that can be understood, reviewed, reverted, and, where useful, cherry-picked on its own. Split unrelated cleanup from functional work. Add a body when the reason is not obvious from the diff. Good bodies explain tradeoffs, migration notes, or why a surprising choice is deliberate. Do not restate the file list.
 
+## No tool attribution
+
+Commits and pull requests carry no attribution that a tool adds by default: no `Co-Authored-By` trailer naming an AI model, no session-link trailer such as `Claude-Session`, and no "Generated with ..." line or session link in a PR description. A PR records agent authorship once, in its [`<summary>` line](#pull-request-descriptions). The tool lines repeat that on every commit, and their session links lead to pages other readers cannot open.
+
+Turn the lines off in the tool instead of deleting them by hand. For Claude Code, set `attribution` in `~/.claude/settings.json`:
+
+```json
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
+}
+```
+
+A cloud session, including a scheduled routine, works on a fresh clone and never reads that file. A repository with cloud or scheduled Claude Code agents commits the same setting in its shared `.claude/settings.json`, and states the rule in its [nightly runbook](agents.md#scheduled-nightly-agents), because Claude Code ranks written instructions about attribution above its defaults. Keep the explicit three-key form: the shorter `"attribution": false` needs Claude Code v2.1.281 or later, and earlier versions reject it and skip the whole settings file. [dsc](https://github.com/koloki-co/dsc/blob/main/.claude/settings.json) does both.
+
+Trailers already in published history stay: removing them would mean rewriting and force-pushing shared branches.
+
 ## Commit, push, and branch workflow
 
 Commit validated, coherent work regularly without waiting for a separate request. Push according to the repository's local workflow; if it does not explicitly authorize automatic pushing, wait for a user request. The remote is the shared source of truth for people, CI, and scheduled agents, but pushing is externally visible and distinct from recording a local commit. Do not end a completed agent task with a dirty worktree by default.
@@ -73,7 +93,7 @@ A reviewer should be able to tell what a PR is for, and whether it needs their a
 
 - **Opener, always visible: two or three lines at most.** Say what the PR achieves and why, in plain language. Add how it was done only where that is the point of the PR. A screenshot, or short command output, can replace a paragraph. Leave out file lists, test counts, and process narration. Check the opener against [writing.md](writing.md#patterns-to-avoid).
 - **Everything else goes inside `<details><summary>`.** Rationale, design alternatives, verification steps, test output, and follow-ups can all go there, in as much detail as is useful. GitHub renders the block collapsed.
-- **Name the author in the summary line.** For agent-written detail, use the model name and effort level where it is known, for example `<summary>Claude Opus 5.5 (medium effort)</summary>`. For a human author, use a description such as `<summary>Implementation notes and verification</summary>`.
+- **Name the author in the summary line.** For agent-written detail, use the model name and effort level where it is known, for example `<summary>Claude Opus 5.5 (medium effort)</summary>`. For a human author, use a description such as `<summary>Implementation notes and verification</summary>`. This line is the PR's only attribution; tools add none of their own ([No tool attribution](#no-tool-attribution)).
 - **Keep required review signals in the opener.** Breaking changes, migrations, security or clinical-safety impact, and anything the reviewer must decide go in the visible lines, not in the folded detail.
 - **Keep the opener up to date.** When the PR changes scope during review, rewrite the opener. Do not leave it describing the first push.
 

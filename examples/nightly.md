@@ -30,7 +30,7 @@ If there are duplicate notes you can verify belong to the routine, keep the olde
 
 Only start coding on a night with no eligible dependency merges and no outstanding routine PR across runs. Identify your PRs by a dedicated body marker (`<!-- nightly-task -->`) and known earlier routine branches; a shared GitHub login alone is unreliable. If one is open, including a draft, leave it for human review and stick to useful triage. Never approve or merge your own work.
 
-Choose one unclaimed, bounded item from the configured queue that fits the remaining time and has observable acceptance checks. Skip work already covered by a PR or awaiting a decision. An unchecked item elsewhere is not an assignment. If nothing qualifies, stop. Recheck scope and competing PRs before pushing. Run the repo's validation, push only a fresh task branch and open one marked PR linking the item and its evidence. No direct default-branch pushes, releases or deployments.
+Choose one unclaimed, bounded item from the configured queue that fits the remaining time and has observable acceptance checks. Skip work already covered by a PR or awaiting a decision. An unchecked item elsewhere is not an assignment. If nothing qualifies, stop. Recheck scope and competing PRs before pushing. Run the repo's validation, push only a fresh task branch and open one marked PR linking the item and its evidence. Commits and the PR carry no tool attribution: no `Co-Authored-By` or session trailers, and no "Generated with" line or session link ([house-style](https://github.com/pacharanero/house-style/blob/main/commits.md#no-tool-attribution)). No direct default-branch pushes, releases or deployments.
 
 ## Finish
 
