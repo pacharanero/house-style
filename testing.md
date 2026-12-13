@@ -18,13 +18,17 @@ Keep the logic under test **pure** - no clock, no I/O, no global state; a host s
 
 ## Targeted mutation testing
 
-Use mutation testing when you want to know whether a test would catch a plausible mistake. Coverage can tell you that a test ran a comparison; changing `>=` to `>` tells you whether the test notices the boundary moving. Good candidates include calculator bands, parser rejection rules and a CLI's promise that `--dry-run` makes no writes. Start with one named guarantee and its fast, deterministic tests.
+**Use mutation testing to find missing assertions.** Start with one plausible mistake and one observable guarantee. Coverage can tell you that a test ran a comparison; changing `>=` to `>` tells you whether the test notices the boundary moving. Good candidates include calculator bands, parser rejection rules and a CLI's promise that `--dry-run` makes no writes.
 
-Run the tests against the unchanged code first. In a disposable checkout, make one deliberate error, leave the tests unchanged and rerun them. Check *which assertion* failed and why: a build error or timeout is inconclusive. If the tests stay green, decide whether the change actually violates the contract. For a real gap, add a test of observable behaviour, show that it fails on the mutant, then restore the original and show that it passes. If the change is equivalent for all supported inputs, record why rather than testing an implementation detail.
+Run the tests against the unchanged code first. In a disposable checkout, make one deliberate error and rerun the same tests. If they stay green, check whether the change violates the contract. For a meaningful survivor, write a regression that passes on unchanged code, fails on the intended assertion with only that mutation applied, then passes after restoration. A build error or timeout is inconclusive. If the change is equivalent for all supported inputs, record why rather than testing an implementation detail.
+
+ClinCalc's tests let one mutated calculator say “decrease” while returning a higher rate, and another return the correct score with the wrong follow-up message. When callers see both a value and its label or action, assert them together. Test both sides of a boundary, each input that independently triggers refusal, and when conditional output must be absent as well as present.
 
 Worked example: in [Turva's risk tests](https://github.com/turva-uk/turva/blob/264c654ecfc0d1bbecca6f3340b7c290cd124c2b/safety_file/tests/test_risk.py), all 27 tests passed with `python -m pytest -q safety_file/tests/test_risk.py`. Changing only `requires_elimination` from `risk_level >= 4` to `risk_level > 4` made exactly the level-4 case fail. This shows that the test protects the specified boundary. Whether four is the *right* threshold still needs independent evidence.
 
-One hand-selected mutation is enough to check a particular assertion. For a Rust library with several such rules, trial [cargo-mutants](https://mutants.rs/) on one module and review the surviving changes. Widen the run only if it finds useful gaps for the time spent. Keep expensive sweeps out of routine PR checks; a repository-wide mutation score is a poor substitute for knowing which guarantees the tests protect.
+One hand-selected mutation is enough to check a particular assertion. For a Rust library with several such rules, trial [cargo-mutants](https://mutants.rs/) on one module and review the surviving changes. Keep the fast regression tests in PR CI and the expensive sweep out of it.
+
+For an overnight sweep, pin the revision, split the work into restartable batches and retain each mutation's diff and outcome. A batch is complete only when its baseline passed and every planned mutation has a recorded outcome. Resume incomplete batches rather than starting over. Judge the run by which guarantees now have better tests, not by the mutation score.
 
 ## Conformance suites
 
