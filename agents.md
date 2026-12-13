@@ -80,6 +80,8 @@ After substantial work, consider whether a short optional [Reveal.js work digest
 
 ## Scheduled nightly agents
 
+Consider a nightly run once a project has regular PR traffic, reliable checks and enough bounded maintenance or roadmap work to make progress between human reviews. Overnight allowance is useful capacity, not a quota to fill. Start with the [copyable nightly runbook](examples/nightly.md): dependency chores first, quiet review second, then at most one eligible roadmap PR across runs.
+
 Keep the scheduler prompt short. Put the nightly job's instructions in a tracked file such as `spec/nightly.md`, using the project's existing spec directory. Link it from the project's `AGENTS.md` under “Scheduled runs”. A maintainer or local agent can then change priorities in an ordinary reviewed commit. Once it lands on the remote default branch, the next run picks it up without anyone editing the scheduler.
 
 Paste this into the scheduler, substituting the repository's actual path:
@@ -101,7 +103,7 @@ Create the routine with `/schedule` in a signed-in Claude Code session. When cre
 
 ### Worked examples
 
-[SCT](https://github.com/pacharanero/sct/blob/main/spec/nightly-triage.md) starts with PR triage. It permits straightforward green Dependabot patch/minor merges, keeps one review note per PR head by updating a marked comment, and limits fallback coding to a named autonomous queue or an explicitly sanctioned audit lead. [Turva](https://github.com/turva-uk/turva/blob/main/specifications/nightly-triage.md) uses human-labelled `status:ready` issues as its only coding queue. An empty queue can yield a proposal, never self-assigned implementation; even Dependabot merges are left to a human. Choose these permissions per project.
+[SCT](https://github.com/pacharanero/sct/blob/main/spec/nightly-triage.md) and GitEHR use a sticky review note: an unchanged PR head needs no repeat comment. [ClinCalc](https://github.com/ohtf/clincalc/blob/main/spec/nightly.md) checks the exact head before a dependency merge and takes only explicitly marked roadmap work. [dsc](https://github.com/koloki-co/dsc/blob/main/spec/nightly.md) limits repeatable coverage work to one command per run. [Turva](https://github.com/turva-uk/turva/blob/main/specifications/nightly-triage.md) uses human-labelled `status:ready` issues as its only coding queue and leaves even Dependabot merges to a human.
 
 Refer back to existing domain rules rather than reproducing them in the nightly prompt. For example, [dsc](https://github.com/koloki-co/dsc/blob/main/AGENTS.md) requires a dry run before destructive operations, and [ClinCalc](https://github.com/ohtf/clincalc/blob/main/AGENTS.md) requires recorded native-speaker clinical review before advertising a translation. Scheduling a job changes neither rule.
 
