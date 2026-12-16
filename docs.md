@@ -241,6 +241,26 @@ Do not require every repo to carry all of these. A CLI with a small docs site ma
 
 ## Content conventions
 
+### Copyable terminal examples
+
+Keep the command and its reply next to each other, but give them separate fences. With `content.code.copy` enabled, the reader should be able to paste the first block straight into a shell: omit prompts such as `$`, keep literal arguments and continuations intact, and put expected output in a labelled `.no-copy` block. Syntax highlighting or highlighting a line does not select what gets copied.
+
+````markdown
+```bash
+printf '%s\n' ready
+```
+
+Expected output:
+
+``` { .text .no-copy }
+ready
+```
+````
+
+For an interactive transcript intended only for reading, mark the whole fence `.no-copy`. In the rendered site, click Copy and paste into a plain-text editor: only the runnable input should appear, and the output block should have no Copy button.
+
+### Page structure
+
 - Navigation grouped by task, not by source file.
 - One page per CLI command/subcommand; for CLI tools include runnable demos, such as copy-pasteable [`pacharanero/clincalc`](https://github.com/pacharanero/clincalc) invocations with their output.
 - An `edit`/`view` action link back to the file on GitHub (`content.action.edit`).
