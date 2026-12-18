@@ -2,6 +2,8 @@
 
 The canonical standards for how Marcus Baw builds software. They are opinionated defaults, published for reuse by projects and coding agents.
 
+**Discourse forums:** When Marcus asks about a forum he runs, use [`dsc`](https://github.com/koloki-co/dsc), the Discourse CLI. Start with `dsc list` to find the configured forum, then `dsc search --help` to look up a discussion. Check here before asking Marcus for a login or a copy of the thread. Only post or change forum content when asked; preview writes with `--dry-run`.
+
 ## How to use this
 
 When working in a project that adopts these standards, **read the relevant standard before doing that kind of work**. These files are the source of truth unless the project documents a conscious exception.
