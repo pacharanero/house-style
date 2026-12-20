@@ -32,7 +32,7 @@ Canonical reusable skills live under [skills/](skills/). Slash-command wrappers 
 - [dependencies.md](dependencies.md) - dependency admission, versioning, lockfiles, and lifecycle management.
 - [design.md](design.md) - start here for interfaces, logos, posters and slides; SVG is the default design format; consult the designer companion for examples.
 - [distribution.md](distribution.md) - releases, cargo-dist, Homebrew tap, crates.io, versioning.
-- [docs.md](docs.md) - documentation sites with Zensical, GitHub Pages deploy.
+- [docs.md](docs.md) - documentation sites with Zensical, GitHub Pages deploy, [search and agent discovery](docs.md#search-and-agent-discovery).
 - [library-extraction.md](library-extraction.md) - reusable engine crates: leaf discipline, the path/git/crates.io dependency progression, extracting to a repo with history.
 - [licensing.md](licensing.md) - AGPL, SPDX headers, REUSE, content licensing.
 - [mcp.md](mcp.md) - MCP protocol and SDK policy, including the conditional `rmcp` adoption gate and transport bounds.

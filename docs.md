@@ -215,6 +215,30 @@ jobs:
 
 Configure the site URL for the chosen GitHub Pages location; add a `CNAME` file under `docs/` for a custom domain. SHA-pinning rule from [ci.md](ci.md) applies to every action above; bump SHAs only after fetching the action's repo to confirm the current latest tag (do not pin from memory). Sites using `git-revision-date-localized` must add `fetch-depth: 0` to the checkout step - with the default shallow clone every page shows the build commit's date, and strict builds fail outright (see [Plugin support](#plugin-support)).
 
+## Search and agent discovery
+
+Start with the public HTML. A reader with JavaScript disabled should be able to follow ordinary links to the main text, understand who wrote it and cite a stable URL. For example, a talk page needs a title, event, date where known, summary and links outside the slide iframe. Give repeated talks and paginated archives distinct titles. Preserve existing links when moving content.
+
+### Public websites
+
+- Set the production `site_url`, including any project path. Use one absolute canonical URL per page and a specific description. Check the rendered HTML, including custom landing pages. Keep redirects, errors, previews, drafts and alternate formats out of the canonical sitemap. Publish its absolute URL in the origin's `/robots.txt` where you control it. A project under `/repo/` cannot set crawler policy for the origin.
+- Use `lastmod` only where it tracks meaningful changes. Source revision dates need full history and a source that accounts for the visible content. Omit uncertain dates, especially for generated indexes. Never stamp every URL with the build date.
+- Use [Schema.org](https://schema.org/) JSON-LD for facts readers can verify on the page. Give the publisher a stable `Person` or `Organization` identifier, link it from `WebSite` and authored work, and use verified profiles for `sameAs`. Distinguish authors, contributors and subjects. Preserve the precision of dates and the status of projects. Serialise JSON safely for HTML, including literal `</script>` in content.
+- Treat search indexing, user-requested retrieval and model training as separate owner decisions. Preserve crawler policy unless authorised to change it. `robots.txt` is public and voluntary. Protect private content with access controls and exclude it from build artefacts.
+
+### Markdown and inventories
+
+For public archives and documentation with substantial reusable text, provide a short [llms.txt](https://llmstxt.org/) guide, clean Markdown and a complete machine-readable inventory such as `content.json`. These help readers and tools that request them. [Google's AI search guidance](https://developers.google.com/search/docs/appearance/ai-features) requires no special AI file or schema.
+
+- Generate all formats from the same public pages in the production build. Check the generator bundled with the pinned Zensical release first. If templates supply substantive content or the source contains internal comments, convert just the rendered article. Never export the source tree wholesale.
+- Link the Markdown alternate from the HTML head. Include a title, canonical HTML URL, author, dates, tags and licence where known. Resolve links and images against each page. Preserve code, source attribution, accessibility text, safety warnings and redactions. A page's licence does not automatically cover linked works.
+- Provide one inventory entry per canonical page with title, summary, type, HTML and Markdown URLs. Include stable identifiers for individual works within collection pages when useful. Keep a complete inventory separate from a feed of recent changes.
+- In CI, compare URL sets, parse JSON and JSON-LD, resolve links, reject duplicate titles and verify exclusions. Check a real article, an index, a custom template and an excluded fixture. After deployment, request the actual files and confirm the host serves the expected formats.
+
+### Search performance
+
+For public sites where discovery matters, have the owner verify the property in [Google Search Console](https://search.google.com/search-console/) and [Bing Webmaster Tools](https://www.bing.com/webmasters/). Submit the canonical sitemap and check processing and index coverage. Record a private baseline, then compare clicks and impressions over consecutive complete 28-day periods for each provider. Investigate changes by page. Keep credentials and raw queries out of Git, CI logs and published output. Obtain approval for DNS or account changes.
+
 ## Local preview
 
 `s/docs` runs `zensical serve` ([`pacharanero/greenbook`](https://github.com/pacharanero/greenbook) uses `zensical serve --open`). Keep it dependency-light - no Docker just to preview docs.
