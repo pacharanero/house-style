@@ -235,6 +235,8 @@ For public archives and documentation with substantial reusable text, provide a 
 - Provide one inventory entry per canonical page with title, summary, type, HTML and Markdown URLs. Include stable identifiers for individual works within collection pages when useful. Keep a complete inventory separate from a feed of recent changes.
 - In CI, compare URL sets, parse JSON and JSON-LD, resolve links, reject duplicate titles and verify exclusions. Check a real article, an index, a custom template and an excluded fixture. After deployment, request the actual files and confirm the host serves the expected formats.
 
+Read one exported page as plain text alongside the published article. Could someone answer the same question and cite the same source from either version? For example, on a CLI install page with OS-specific tabs, each command needs its operating system label in the Markdown. If the export flattens the tabs into three unlabelled commands, fix the conversion and use that page as a regression fixture.
+
 ### Search performance
 
 For public sites where discovery matters, have the owner verify the property in [Google Search Console](https://search.google.com/search-console/) and [Bing Webmaster Tools](https://www.bing.com/webmasters/). Submit the canonical sitemap and check processing and index coverage. Record a private baseline, then compare clicks and impressions over consecutive complete 28-day periods for each provider. Investigate changes by page. Keep credentials and raw queries out of Git, CI logs and published output. Obtain approval for DNS or account changes.

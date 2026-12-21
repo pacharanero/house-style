@@ -61,6 +61,7 @@ Inspect concrete files before writing findings. Useful checks include:
 - CI: `.github/workflows/*`, action pinning, permissions, Pages deploy
 - dependency automation: `.github/dependabot.yml`
 - docs: `mkdocs.yml`, `docs/`, `requirements.txt`, Pages workflow
+  - for public sites, apply the house-style `docs.md` section “Search and agent discovery” regardless of generator. Trace a representative page from an ordinary HTML link to its canonical URL and sitemap entry. For public docs and archives with Markdown exports, read the alternate as plain text and compare it with the article. If the production build is unavailable, distinguish source evidence from verified output.
   - for Zensical sites specifically, check for half-migrated MkDocs/Material leftovers: active `theme.name: material`, `material.extensions.emoji.*`, active `mkdocs`/`mkdocs-material`/unsupported `mkdocs-*` requirements, `mkdocs serve`/`mkdocs build`/`mkdocs gh-deploy` commands, and unsupported plugins under `plugins:` (see `docs.md`)
 - licensing: `LICENSE`, `LICENCE`, `REUSE.toml`, SPDX headers where relevant
 - security: `SECURITY.md`, secrets patterns, `.gitignore`
