@@ -46,6 +46,7 @@ Choose standards by repo shape:
 - Presentation repos: `presentations.md`.
 - Skill repos: `skills.md`.
 - Web and frontend apps: `ui.md`.
+- Discourse plugins: `discourse-plugins.md`, `ui.md`.
 - Tauri apps: `tauri-gui.md`, `ui.md`.
 
 Do not force irrelevant standards onto the repo. Mark them "Not applicable" instead.

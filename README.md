@@ -9,6 +9,7 @@ Start with **[AGENTS.md](AGENTS.md)** (the index and cross-cutting essentials). 
 - [commits.md](commits.md) - conventional commits and changelog generation
 - [dependencies.md](dependencies.md) - dependency admission, versioning, lockfiles, and lifecycle management
 - [design.md](design.md) - choosing a design system and finding worked examples for screens, logos, posters and decks
+- [discourse-plugins.md](discourse-plugins.md) - building Discourse plugins, with pointers to Discourse's own agent instructions
 - [distribution.md](distribution.md) - releases, cargo-dist, Homebrew, crates.io
 - [docs.md](docs.md) - Zensical documentation sites, [SEO and LLM readability for public sites](docs.md#search-and-agent-discovery)
 - [agents.md](agents.md) - agent instruction files and read-first guidance
