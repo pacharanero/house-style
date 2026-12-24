@@ -54,6 +54,7 @@ The restart is needed for each new link. It interrupts anything else using that 
 Then:
 
 - Fill in the `TODO` lines in `plugin.rb`.
+- Update the lint rules, then let `bin/lint --fix` correct the generated files. On 24 December 2026 the skeleton pinned an older `rubocop-discourse` than core uses, so `bin/lint` stopped with "unrecognized cop". From the Discourse checkout: `docker exec -u discourse -w /src/plugins/discourse-example discourse_dev bundle update rubocop-discourse`.
 - Set the licence and copyright holder. The skeleton ships Discourse's own MIT licence. See [licensing.md](licensing.md).
 - Keep the skeleton's two workflows. One runs Discourse's plugin checks. The other creates the `d-compat/` branches that keep the plugin working on older Discourse releases.
 - Add an `AGENTS.md` that says where the Discourse checkout is, links to this page, and records what is particular to this plugin.
@@ -69,7 +70,16 @@ docker exec -u discourse -w /src discourse_dev bin/qunit plugins/discourse-examp
 docker exec -u discourse -w /src discourse_dev bin/lint plugins/discourse-example/plugin.rb
 ```
 
-`bin/qunit` also needs the development server running, or `--standalone`. If it says Chrome is not installed in the container, the checkout is out of date: rely on the plugin's CI for those tests until it can be updated.
+`bin/qunit` also needs the development server running, or `--standalone`. Browser tests, including system specs, need Discourse's own Chromium. Install it once in each new container:
+
+```bash
+docker exec -u discourse -w /src discourse_dev bundle exec mini_capybara_driver install chromium
+gems="$(docker exec -u discourse -w /src discourse_dev bundle exec gem env gemdir)"
+docker exec -u root -w /src -e HOME=/home/discourse -e GEM_HOME="$gems" -e GEM_PATH="$gems" \
+  discourse_dev bundle exec mini_capybara_driver install-deps chromium
+```
+
+`d/shutdown_dev` removes the container, so repeat this after a restart. If `mini_capybara_driver` is missing, the checkout is older than December 2026.
 
 Also check:
 
